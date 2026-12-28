@@ -20,17 +20,17 @@ The sample CSV checks the wiring between software modules. All three detectors a
 
 ## Selected events
 
-All three are Advanced catalog events. Each person will take one track. Assignments are open.
+All three are Advanced catalog events.
 
 | Event | Sensors | Module | Tests | Owner |
 | --- | --- | --- | --- | --- |
-| D1 · Person approaching and knocking on the table | PIR, HC-SR04, INMP441, MPU-6050 | [d1.py](src/detection/d1.py) | [test_d1.py](test/test_d1.py) | Unassigned |
-| D2 · Person sitting down at the station | PIR, HC-SR04, MPU-6050 | [d2.py](src/detection/d2.py) | [test_d2.py](test/test_d2.py) | Unassigned |
-| C5 · Light left on in an empty room | VEML7700, PIR, HC-SR04 | [c5.py](src/detection/c5.py) | [test_c5.py](test/test_c5.py) | Unassigned |
+| D1 · Person approaching and knocking on the table | PIR, HC-SR04, INMP441, MPU-6050 | [d1.py](src/detection/d1.py) | [test_d1.py](test/test_d1.py) | Lorenzo |
+| D2 · Person sitting down at the station | PIR, HC-SR04, MPU-6050 | [d2.py](src/detection/d2.py) | [test_d2.py](test/test_d2.py) | Alaa |
+| C5 · Light left on in an empty room | VEML7700, PIR, HC-SR04 | [c5.py](src/detection/c5.py) | [test_c5.py](test/test_c5.py) | Clement |
 
 ## Work on one event
 
-For example, after taking D2, run these commands from the repository root. Replace D2 and d2 with the matching event ID for your track.
+For D2, run these commands from the repository root. Replace D2 and d2 with the matching event ID for your track.
 
 ```sh
 git switch -c event/d2

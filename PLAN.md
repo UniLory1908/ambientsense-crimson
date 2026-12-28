@@ -4,7 +4,7 @@ Source of requirements — AmbientSense project brief, sections 2–9, Teams. Ke
 
 ## Team decisions
 
-CRIMSON selected D1, D2 and C5. The team will assign one event to each member. Record owners in the README. Each owner designs the rule, chooses parameters, writes tests and prepares evidence for that event.
+CRIMSON selected D1, D2 and C5. See the [event assignments](README.md#selected-events). Each owner designs the rule, chooses parameters, writes tests and prepares evidence for that event.
 
 Use a single station layout for all three events. Document the table mounting, room dimensions, clear ultrasonic range, PIR coverage and lamp position. Include the HC-SR04 Echo voltage divider specified in the brief.
 

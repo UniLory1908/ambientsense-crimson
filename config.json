@@ -2,7 +2,15 @@
   "pir_board_pin": 11,
   "log": "runs/events.jsonl",
   "D1": {
-    "label": "Approach + knock"
+    "label": "Approach + knock",
+    "approach_ms": 2500,
+    "min_drop_cm": 80,
+    "near_cm": 80,
+    "range_tolerance_cm": 5,
+    "knock_ms": 2000,
+    "audio_min": 0.65,
+    "vibration_min_g": 0.30,
+    "peak_gap_ms": 80
   },
   "D2": {
     "label": "Sitting down"

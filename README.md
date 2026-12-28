@@ -11,12 +11,12 @@ git clone https://github.com/UniLory1908/ambientsense-crimson.git
 cd ambientsense-crimson
 python -m unittest discover -v
 python main.py
-python main.py --event D1
+python main.py scenarios/d1.csv --event D1
 ```
 
 On Linux use `python3` if needed. In PyCharm open the repository root, select a Python interpreter, then run `main.py` or run unittest on the `test` folder. No GPIO package, network or board is needed for replay.
 
-The sample CSV checks the wiring between software modules. All three detectors are placeholders and return False. **Zero events is expected on this branch until detection rules are added.** The offline tests cover the shared infrastructure only. They do not measure recognition accuracy.
+The default sample checks the input pipeline and produces no events. The [D1 replay](docs/d1.md) should report two visits at 1240 ms and 4750 ms. D2 and C5 are still templates. The tests use synthetic inputs. Real sensor calibration is pending.
 
 ## Selected events
 

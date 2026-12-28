@@ -1,8 +1,30 @@
 {
   "pir_board_pin": 11,
   "log": "runs/events.jsonl",
+  "sensors": {
+    "trigger_board_pin": 18,
+    "echo_board_pin": 16,
+    "echo_timeout_ms": 30,
+    "range_interval_ms": 70,
+    "range_max_age_ms": 150,
+    "i2c_bus": 1,
+    "mpu_address": 104,
+    "gravity_alpha": 0.02,
+    "audio_device": null,
+    "audio_channel": 0,
+    "sample_rate": 48000,
+    "block_samples": 240
+  },
   "D1": {
-    "label": "Approach + knock"
+    "label": "Approach + knock",
+    "approach_ms": 2500,
+    "min_drop_cm": 80,
+    "near_cm": 80,
+    "range_tolerance_cm": 5,
+    "knock_ms": 2000,
+    "audio_min": 0.65,
+    "vibration_min_g": 0.30,
+    "peak_gap_ms": 80
   },
   "D2": {
     "label": "Sitting down"

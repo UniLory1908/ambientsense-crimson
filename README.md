@@ -2,7 +2,7 @@
 
 Indoor event detection on a Raspberry Pi 3 · Embedded Systems 2026/27
 
-**Current milestone — offline replay.** Develop and test event rules on a laptop with Python 3.10+ and the standard library. The scenarios are synthetic. All thresholds are starting hypotheses.
+**Current milestone — D1 sensor acquisition and offline replay.** Develop and test event rules on a laptop with Python 3.10+ and the standard library. The scenarios are synthetic. All thresholds are starting hypotheses.
 
 ## First run
 
@@ -12,11 +12,14 @@ cd ambientsense-crimson
 python -m unittest discover -v
 python main.py
 python main.py scenarios/d1.csv --event D1
+python main.py --raw scenarios/d1_raw.csv
 ```
 
 On Linux use `python3` if needed. In PyCharm open the repository root, select a Python interpreter, then run `main.py` or run unittest on the `test` folder. No GPIO package, network or board is needed for replay.
 
 The default sample checks the input pipeline and produces no events. The [D1 replay](docs/d1.md) should report two visits at 1240 ms and 4750 ms. D2 and C5 are still templates. The tests use synthetic inputs. Real sensor calibration is pending.
+
+The [raw sensor exercise](docs/acquisition.md) starts one step earlier. It converts mock GPIO pulses, I²C registers and stereo PCM into frames and should report one D1 event at 1240 ms. Use `--record runs/first.csv` to save those frames. The optional Raspberry Pi input is implemented but has not been tested on the board.
 
 ## Selected events
 
@@ -56,4 +59,4 @@ Copy [demo.csv](scenarios/demo.csv) to a new file under `scenarios/`, edit the r
 | vibration_g | Dynamic acceleration peak in g after gravity removal |
 | lux | Light level in lux |
 
-The replay adapter simulates sensor **features**. It does not emulate bus timing, waveforms or raw drivers. The real adapter must produce the same [Frame](src/frame.py) stream. See [the integration plan](PLAN.md) before connecting the kit.
+The replay adapter simulates sensor **features**. It does not emulate bus timing, waveforms or raw drivers. The D1 acquisition adapter produces the same [Frame](src/frame.py) stream. See [the integration plan](PLAN.md) before connecting the kit.

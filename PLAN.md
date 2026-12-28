@@ -14,7 +14,7 @@ During integration, check D1 and D2 on the same recordings to identify false tri
 
 | Brief | Offline baseline | Remaining work |
 | --- | --- | --- |
-| R1–R2 | CSV input, shared relative time, invalid range handling | Pi acquisition at device rates, common monotonic timestamps, gravity removal, audio normalization, peak pairing, debounce, freshness and sensor health |
+| R1–R2 | [D1 drivers and raw sensor mocks](docs/acquisition.md), feature replay, gravity removal and peak normalization | Verify live timing, latency and wiring, add light input, coordinate shared sampling and report sensor health |
 | R3 | [D1 offline detector](docs/d1.md) and D2/C5 templates | Implement D2 and C5, calibrate all three on recorded traces, validate on separate trials and check cross-triggering |
 | R4 | Append-only JSON Lines with decision frame | Add wall clock, stable event IDs and evidence from the whole window |
 | R5 | Pending | Send JSON events and health asynchronously over HTTP or MQTT. Persist unsent items, retry after reconnect and check duplicates. PC dashboard displays health and chronological events only |

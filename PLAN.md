@@ -2,20 +2,20 @@
 
 Source of requirements — AmbientSense project brief, sections 2–9, Teams. Keep course PDFs and student identifiers out of the public tree.
 
-## Bench decisions
+## Team decisions
 
-Use one fixed table. Point the ultrasonic beam along the approach path at a stable background within range. Offset the PIR slightly to catch lateral movement. Mount the MPU-6050 rigidly on the keyboard table. Keep the microphone nearby and aim the light sensor at a controllable lamp. Record dimensions, beam direction and empty distance in a measured room diagram. The virtual pin in config is provisional. Document actual wiring, including the divider required on HC-SR04 Echo by section 2.
+CRIMSON selected D1, D2 and C5. The team will assign one event to each member. Record owners in the README. Each owner designs the rule, chooses parameters, writes tests and prepares evidence for that event.
 
-1. Test B5 first. Capture synchronized peaks for real typing, light knocks, dragging and recorded sound. Compare distributions before choosing thresholds. If typing is too weak, evaluate B4 (vibrating phone, Medium) on the same table.
-2. Test D1 with approach only, knock only, reversed order, an object moving without PIR motion and approach followed by typing. Tune the approach window and knock deadline independently. Prefer D1 for the live demo if repeatable.
-3. Test C5 in a controlled empty room. Measure PIR reset time and the background range. A quiet PIR and a clear beam cannot exclude a stationary person outside the monitored area. Document the blind zones and test with bystanders. Record C5 in a suitable room if the seminar audience prevents a clean demonstration.
+Use a single station layout for all three events. Document the table mounting, room dimensions, clear ultrasonic range, PIR coverage and lamp position. Include the HC-SR04 Echo voltage divider specified in the brief.
+
+During integration, check D1 and D2 on the same recordings to identify false triggers. For C5, document what the sensors can observe in the room and check for stationary occupants and missing readings. Agree on the live demo after hardware trials.
 
 ## Integration checklist
 
 | Brief | Offline baseline | Remaining work |
 | --- | --- | --- |
 | R1–R2 | CSV input, shared relative time, invalid range handling | Pi acquisition at device rates, common monotonic timestamps, gravity removal, audio normalization, peak pairing, debounce, freshness and sensor health |
-| R3 | Three independent stateful rules | Calibrate on recorded traces, validate on separate trials and check cross-triggering |
+| R3 | Module and test templates only | Implement each detector, calibrate on recorded traces, validate on separate trials and check cross-triggering |
 | R4 | Append-only JSON Lines with decision frame | Add wall clock, stable event IDs and evidence from the whole window |
 | R5 | Pending | Send JSON events and health asynchronously over HTTP or MQTT. Persist unsent items, retry after reconnect and check duplicates. PC dashboard displays health and chronological events only |
 | R6 | Console OLED spy | SSD1306 128×64 with timed labels and event time |

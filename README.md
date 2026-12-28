@@ -11,24 +11,37 @@ git clone https://github.com/UniLory1908/ambientsense-crimson.git
 cd ambientsense-crimson
 python -m unittest discover -v
 python main.py
-python main.py scenarios/negative.csv
+python main.py --event D1
 ```
 
 On Linux use `python3` if needed. In PyCharm open the repository root, select a Python interpreter, then run `main.py` or run unittest on the `test` folder. No GPIO package, network or board is needed for replay.
 
-The demo should print **Approach + knock** at 1500 ms, **Keyboard typing** at 2600 ms and **Light left on** at 8000 ms. The second trace should print zero events. The mock OLED prints to the terminal. Each run appends detections to `runs/events.jsonl`. Timestamps start at the beginning of each trace.
+The sample CSV checks the wiring between software modules. All three detectors are placeholders and return False. **Zero events is expected on this branch until detection rules are added.** The offline tests cover the shared infrastructure only. They do not measure recognition accuracy.
 
-## Three parallel work tracks
+## Selected events
 
-Proposed catalog choices, pending bench tests. All are Advanced. Approach and knock are internal stages of D1. We do not submit A1 or B1 separately.
+All three are Advanced catalog events. Each person will take one track. Assignments are open.
 
-| Track | Detection rule | First challenge |
-| --- | --- | --- |
-| [D1](src/detection/d1.py) · approach and knock | PIR motion plus three decreasing HC-SR04 distances, then a strong INMP441 peak paired with a strong MPU-6050 vibration | Approach, then clap without touching the table. Try a knock after the deadline. |
-| [B5](src/detection/b5.py) · typing | Repeated weak microphone and table vibration peaks in a sliding window | Play typing audio through a speaker off the table. Compare real typing with light taps and dragging. |
-| [C5](src/detection/c5.py) · light left on | VEML7700 stays bright while PIR is quiet and range stays near the empty background | Leave a stationary person in the beam. A missing echo must invalidate the interval. |
+| Event | Sensors | Module | Tests | Owner |
+| --- | --- | --- | --- | --- |
+| D1 · Person approaching and knocking on the table | PIR, HC-SR04, INMP441, MPU-6050 | [d1.py](src/detection/d1.py) | [test_d1.py](test/test_d1.py) | Unassigned |
+| D2 · Person sitting down at the station | PIR, HC-SR04, MPU-6050 | [d2.py](src/detection/d2.py) | [test_d2.py](test/test_d2.py) | Unassigned |
+| C5 · Light left on in an empty room | VEML7700, PIR, HC-SR04 | [c5.py](src/detection/c5.py) | [test_c5.py](test/test_c5.py) | Unassigned |
 
-Start with one track per person. Use a branch such as `event/d1`, change its module and matching test, and open a pull request to `main`. Contributors without write access can fork first. Keep code, comments, issues and submission materials in English. Agree on changes to the shared frame before editing all three tracks.
+## Work on one event
+
+For example, after taking D2, run these commands from the repository root. Replace D2 and d2 with the matching event ID for your track.
+
+```sh
+git switch -c event/d2
+python main.py --event D2
+python -m unittest test.test_d2 -v
+```
+
+1. Add your own tests in the matching test file. The template runs zero tests until you add them. Copy the sample to `scenarios/d2.csv` for your own inputs and run `python main.py scenarios/d2.csv --event D2`.
+2. Work in your detector module. The runner creates one `Detector(config)` per selected event per run. It passes only your section of `config.json`. Add your parameters there.
+3. Each call to `update(frame)` receives one [Frame](src/frame.py). Return `True` once per recognition. The runner handles JSON Lines logging in `runs/events.jsonl` and the mock OLED.
+4. Run the full suite and open a pull request to `main`. Coordinate changes to the frame, runner or mocks with the group. Keep all code, comments, commits, issues and deliverables in English.
 
 ## Write a scenario
 
@@ -42,7 +55,5 @@ Copy [demo.csv](scenarios/demo.csv) to a new file under `scenarios/`, edit the r
 | audio | Normalized acoustic peak from 0 to 1 |
 | vibration_g | Dynamic acceleration peak in g after gravity removal |
 | lux | Light level in lux |
-
-Pair peaks in the same frame and represent each physical impulse once. Use zero for quiet intervals. Include regular frames while measuring absence. [config.json](config.json) sets thresholds, windows, display labels, log destination and the simulated PIR pin. For example, change the 1500 ms and 1600 ms vibrations to zero in a copy. Only B5 and C5 should survive.
 
 The replay adapter simulates sensor **features**. It does not emulate bus timing, waveforms or raw drivers. The real adapter must produce the same [Frame](src/frame.py) stream. See [the integration plan](PLAN.md) before connecting the kit.

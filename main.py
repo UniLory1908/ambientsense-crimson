@@ -4,9 +4,9 @@ from dataclasses import asdict
 from pathlib import Path
 
 from mock.station import MockOLED, replay
-from src.detection.b5 import Typing
-from src.detection.c5 import LightLeftOn
-from src.detection.d1 import ApproachKnock
+from src.detection import c5, d1, d2
+
+DETECTORS = {"D1": d1.Detector, "D2": d2.Detector, "C5": c5.Detector}
 
 ROOT = Path(__file__).resolve().parent
 
@@ -15,12 +15,9 @@ def load_config():
     return json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 
 
-def detect(frames, config):
-    detectors = {
-        "D1": ApproachKnock(config["D1"]),
-        "B5": Typing(config["B5"]),
-        "C5": LightLeftOn(config["C5"]),
-    }
+def detect(frames, config, event_code=None):
+    codes = [event_code] if event_code else DETECTORS
+    detectors = {code: DETECTORS[code](config[code]) for code in codes}
     for frame in frames:
         for code, detector in detectors.items():
             if detector.update(frame):
@@ -30,6 +27,7 @@ def detect(frames, config):
 def main():
     parser = argparse.ArgumentParser(description="Replay synthetic Raspberry Pi inputs")
     parser.add_argument("scenario", type=Path, nargs="?", default=ROOT / "scenarios/demo.csv")
+    parser.add_argument("--event", choices=DETECTORS, help="Run only one event module")
     args = parser.parse_args()
     config = load_config()
     display = MockOLED()
@@ -37,7 +35,7 @@ def main():
     log.parent.mkdir(parents=True, exist_ok=True)
     count = 0
     with log.open("a", encoding="utf-8") as file:
-        for event in detect(replay(args.scenario, config), config):
+        for event in detect(replay(args.scenario, config), config, args.event):
             event["scenario"] = args.scenario.name
             file.write(json.dumps(event) + "\n")
             display.show(config[event["type"]]["label"], event["timestamp_ms"])

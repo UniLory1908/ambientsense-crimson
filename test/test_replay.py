@@ -1,29 +1,42 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
-from main import ROOT, load_config, detect
+from main import ROOT, detect, load_config
 from mock import GPIO
-from mock.station import replay
+from mock.station import MockOLED, replay
+from src.frame import Frame
 
 
 class ReplayTest(unittest.TestCase):
     def setUp(self):
         self.config = load_config()
+        self.path = ROOT / "scenarios/demo.csv"
 
-    def events(self, name):
-        frames = replay(ROOT / "scenarios" / (name + ".csv"), self.config)
-        return [(e["type"], e["timestamp_ms"]) for e in detect(frames, self.config)]
+    def test_feature_mapping(self):
+        frames = list(replay(self.path, self.config))
+        self.assertEqual(frames[1], Frame(250, True, 160, .1, .02, 80))
 
-    def test_one_notification_per_episode(self):
-        self.assertEqual(self.events("demo"), [("D1", 1500), ("B5", 2600), ("C5", 8000)])
-
-    def test_reject_misleading_stimuli(self):
-        self.assertEqual(self.events("negative"), [])
-
-    @patch("mock.GPIO.input", return_value=GPIO.LOW)
-    def test_no_approach_without_motion(self, _input):
-        self.assertNotIn(("D1", 1500), self.events("demo"))
+    def test_blank_range_is_unknown(self):
+        frames = list(replay(self.path, self.config))
+        self.assertIsNone(frames[2].cm)
 
     def test_gpio_cleanup(self):
-        self.events("demo")
+        list(replay(self.path, self.config))
         self.assertIsNone(GPIO.getmode())
+
+    def test_oled_records_message(self):
+        display = MockOLED()
+        with patch("builtins.print"):
+            display.show("Test", 300)
+        self.assertEqual(display.messages, [("Test", 300)])
+
+    def test_single_track_receives_frames_in_order(self):
+        frames = list(replay(self.path, self.config))
+        for code in ("D1", "D2", "C5"):
+            with self.subTest(code=code):
+                detector = Mock()
+                detector.update.side_effect = [False, True, False, False]
+                with patch.dict("main.DETECTORS", {code: lambda config: detector}, clear=True):
+                    events = list(detect(frames, self.config, code))
+                self.assertEqual([(e["type"], e["timestamp_ms"]) for e in events],
+                                 [(code, 250)])

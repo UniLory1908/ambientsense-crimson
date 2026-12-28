@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.idea/
+.venv/
+venv/
+.env*
+runs/
+*.cdx.json
+bom.json
+.DS_Store

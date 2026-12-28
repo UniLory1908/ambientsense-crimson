@@ -1,0 +1,19 @@
+{
+  "pir_board_pin": 11,
+  "log": "runs/events.jsonl",
+  "D1": {
+    "label": "Approach + knock",
+    "approach_ms": 2500, "drop_cm": 80, "near_cm": 85,
+    "knock_ms": 2000, "audio_min": 0.65, "vibration_min_g": 0.30
+  },
+  "B5": {
+    "label": "Keyboard typing",
+    "audio_range": [0.08, 0.45], "vibration_range_g": [0.02, 0.20],
+    "window_ms": 1200, "min_keys": 4, "release_ms": 800
+  },
+  "C5": {
+    "label": "Light left on",
+    "min_lux": 250, "background_cm": 260, "tolerance_cm": 15,
+    "hold_ms": 4000, "max_gap_ms": 1000
+  }
+}

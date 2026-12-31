@@ -8,13 +8,6 @@
     "label": "Sitting down"
   },
   "C5": {
-    "label": "Light left on",
-    "lux_on": 150,
-    "lux_off": 100,
-    "light_stable_ms": 2000,
-    "baseline_cm": 300,
-    "baseline_tolerance_cm": 20,
-    "empty_ms": 30000,
-    "max_unknown_ms": 1000
+    "label": "Light left on"
   }
 }
